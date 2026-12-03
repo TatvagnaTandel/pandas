@@ -881,7 +881,7 @@ class IntervalArray(IntervalMixin, ExtensionArray):
 
         mask = self.isna()
         if mask.any():
-            if not skipna:
+            if not skipna or mask.all():
                 return self._na_value
             obj = self[~mask]
         else:
@@ -898,7 +898,7 @@ class IntervalArray(IntervalMixin, ExtensionArray):
 
         mask = self.isna()
         if mask.any():
-            if not skipna:
+            if not skipna or mask.all():
                 return self._na_value
             obj = self[~mask]
         else:

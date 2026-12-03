@@ -319,6 +319,16 @@ class TestReductions:
             assert res == MAX
             assert type(res) == type(MAX)
 
+    @pytest.mark.parametrize("op", ["min", "max"])
+    @pytest.mark.parametrize("values", [[], [np.nan, np.nan]], ids=["empty", "all-na"])
+    def test_min_max_no_valid_values(
+        self, index_or_series_or_array, op, values, skipna
+    ):
+        # GH#72547
+        arr = IntervalArray(values, dtype="interval[float64, right]")
+        obj = index_or_series_or_array(arr)
+        assert np.isnan(getattr(obj, op)(skipna=skipna))
+
 
 def test_fillna_non_scalar_raises():
     arr = IntervalArray.from_tuples([None, (0, 1)])
